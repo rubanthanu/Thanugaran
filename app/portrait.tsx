@@ -16,6 +16,9 @@ const outline = `M4 1254V1234
   L1020 864 Q1088 884 1124 940 Q1159 991 1183 1086
   L1226 1254Z`;
 
+// Preserve dark hair tones and remove the pale studio backdrop from fine strands.
+const hairTones = "0 .125 .25 .25 .15 .08 .07 .07 .07";
+
 export function Portrait() {
   return (
     <div className="portrait">
@@ -24,10 +27,21 @@ export function Portrait() {
           <clipPath id="portrait-cut" clipPathUnits="objectBoundingBox">
             <path transform={`scale(${1 / 1254})`} d={outline} />
           </clipPath>
+          <filter id="hair-matte" colorInterpolationFilters="sRGB">
+            {/* The input is grayscale. Fade from opaque at 38% gray to clear at 78%. */}
+            <feColorMatrix values="1 0 0 0 0
+                                   0 1 0 0 0
+                                   0 0 1 0 0
+                                  -2.5 0 0 0 1.94" />
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues={hairTones} />
+              <feFuncG type="table" tableValues={hairTones} />
+              <feFuncB type="table" tableValues={hairTones} />
+            </feComponentTransfer>
+          </filter>
         </defs>
       </svg>
       <div className="sun" />
-      {/* The multiply layer keeps the fine, flyaway hair against both backgrounds. */}
       <div className="hair" aria-hidden="true" />
       <Image className="person" src="/thanugaran.jpg" width={1254} height={1254} alt="Thanaruban Thanugaran" unoptimized preload />
       <span className="lettering" aria-hidden="true">Thanugaran</span>

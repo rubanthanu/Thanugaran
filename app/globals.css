@@ -107,14 +107,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .divider { height: 1.04rem; width: 1px; background: var(--edge); }
 
 /* Original portrait, cut on the page against a single disc of colour */
-.portrait { position: relative; isolation: isolate; background: var(--paper); width: 109%; align-self: end; aspect-ratio: 1; margin-left: -3%; }
+.portrait {
+  --portrait-tone: grayscale(1) contrast(1.1) brightness(.96);
+  position: relative; isolation: isolate; background: var(--paper); width: 109%; align-self: end; aspect-ratio: 1; margin-left: -3%;
+}
 .portrait > .sun { position: absolute; inset: 17% 9% 1%; border-radius: 50%; background: #ff591f; }
 .person, .hair { position: absolute; width: 100%; height: 100%; inset: 0; }
-.person { clip-path: url(#portrait-cut); filter: grayscale(1) contrast(1.1) brightness(.96); }
+.person { clip-path: url(#portrait-cut); filter: var(--portrait-tone); }
 .hair {
   background: center / cover no-repeat url("/thanugaran.jpg");
   filter: grayscale(1) brightness(1.4) contrast(1.3); mix-blend-mode: multiply;
   clip-path: polygon(25% 3%, 71% 3%, 71% 33%, 60% 33%, 54% 21%, 35% 33%, 25% 33%);
+}
+[data-theme="dark"] .hair {
+  mix-blend-mode: normal;
+  filter: var(--portrait-tone) url(#hair-matte);
 }
 .lettering {
   position: absolute; bottom: 5.2%; right: 10.5%; color: #141412; font-family: "Mrs Saint Delafield", cursive;
