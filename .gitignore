@@ -1,0 +1,35 @@
+# Dependencies and package caches
+node_modules/
+.npm-cache/
+.pnpm-store/
+
+# Next.js and TypeScript
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local environment and deployment settings
+.env*
+!.env.example
+.vercel/
+*.pem
+*.key
+
+# Local skills, design previews and test output
+/.agents/skills/
+/.taste-skill/
+/preview/
+/tmp/
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
