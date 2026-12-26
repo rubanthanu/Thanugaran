@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUp, ArrowUpRight, Download, Mail } from "lucide-react";
 import {
-  siReact, siNextdotjs, siJavascript, siTailwindcss, siExpress, siNodedotjs, siPhp, siPython,
+  siReact, siNextdotjs, siJavascript, siTailwindcss, siExpress, siNodedotjs, siPhp, siPython, siDjango,
   siPostgresql, siMysql, siPrisma, siDocker, siGit, siGithubactions, siOpenjdk,
 } from "simple-icons";
 import { email, github, linkedin, projects, resume } from "./profile";
@@ -12,7 +12,7 @@ import { ProjectFeature } from "./projects";
 
 const skills = [
   { name: "Frontend", tools: [siReact, siNextdotjs, siTailwindcss, siJavascript] },
-  { name: "Backend", tools: [siPhp, siNodedotjs, siExpress, siPython, siOpenjdk] },
+  { name: "Backend", tools: [siPhp, siNodedotjs, siExpress, siPython, siDjango, siOpenjdk] },
   { name: "Databases", tools: [siMysql, siPostgresql, siPrisma] },
   { name: "Development tools", tools: [siGit, siGithubactions, siDocker] },
 ];
