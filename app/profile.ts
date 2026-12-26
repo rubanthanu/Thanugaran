@@ -14,7 +14,7 @@ export const projects = [
       "I worked on the database and PHP backend for our university medical centre project. The same appointment looks different to a student, a receptionist and a doctor, so I built role checks into the API.",
       "I separated the request handling, clinic rules and database queries into three layers. I also integrated digital prescriptions and medical certificates that patients can download as PDFs.",
     ],
-    stack: ["React", "PHP", "MySQL", "Bootstrap", "Dompdf"],
+    stack: ["React", "Bootstrap", "PHP", "MySQL", "Dompdf"],
     source: github + "/medsync",
     demo: "https://uwumedsync.xo.je/",
     alt: "UWU MedSync portal with appointment booking, queue tracking and prescription services",
@@ -29,11 +29,11 @@ export const projects = [
       "I built the board and list views in Next.js. They share the same tasks, so a status change on the board carries over to the list.",
       "I wrote the Express API and used Prisma to store tasks in PostgreSQL. I added sign-in with HTTP-only cookies, checked task ownership on the server and built a separate dashboard for administrators.",
     ],
-    stack: ["Next.js", "Tailwind CSS", "Express", "PostgreSQL", "Prisma"],
+    stack: ["Next.js", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Prisma"],
     source: github + "/taskmanager",
     demo: "https://taskmanager-tan-zeta.vercel.app/",
     alt: "TaskFlow workspace with tasks organised into To Do, In Progress and Done columns",
   },
-];
+] as const;
 
 export type Project = (typeof projects)[number];
