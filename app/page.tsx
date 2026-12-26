@@ -4,7 +4,7 @@ import {
   siPostgresql, siMysql, siPrisma, siDocker, siGit, siGithubactions, siOpenjdk,
 } from "simple-icons";
 import { email, github, linkedin, projects, resume } from "./profile";
-import { Asterisk, GitHubIcon, LinkedInIcon, Monogram } from "./identity";
+import { GitHubIcon, LinkedInIcon, Monogram } from "./identity";
 import { CopyEmail, TimeInSriLanka } from "./contact";
 import { Navigation } from "./navigation";
 import { Portrait } from "./portrait";
@@ -22,7 +22,7 @@ function Intro() {
     <section className="intro" aria-label="Introduction" id="home">
       <div className="wrap ts-feature">
         <div className="intro-content">
-          <div className="role flex items-center gap-3"><Asterisk />Full-Stack Developer</div>
+          <div className="role flex items-center gap-3">Full-Stack Developer</div>
           <h1 className="ts-title">Thanaruban<br />Thanugaran<span className="accent">.</span></h1>
           <p className="intro-text">
             I’m a computer science undergraduate in Sri Lanka building web applications with React, Next.js, and PHP.

@@ -27,13 +27,3 @@ export function LinkedInIcon() {
     </svg>
   );
 }
-
-export function Asterisk() {
-  return (
-    <svg className="star" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">
-      {Array.from({ length: 6 }, (_, i) => (
-        <path key={i} d="M16 0V32" transform={`rotate(${30 * i} 16 16)`} stroke="currentColor" strokeWidth="3.5" />
-      ))}
-    </svg>
-  );
-}

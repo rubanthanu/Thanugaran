@@ -37,7 +37,7 @@ button { cursor: pointer; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
 .lucide { stroke-width: 1.8; flex: none; }
 .wrap { width: min(86%, 81rem); margin-inline: auto; }
-.accent, .star { color: var(--accent); }
+.accent { color: var(--accent); }
 .skip { position: fixed; left: 1rem; top: -6rem; z-index: 50; color: var(--surface); background: var(--ink); padding: 12px 16px; }
 .skip:focus { top: 1rem; }
 
@@ -88,8 +88,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 }
 .intro-content { z-index: 1; min-width: 0; padding: 3.5rem 0 4.15rem; }
 .role { font-size: clamp(1rem, 1.32vw, 1.32rem); letter-spacing: -.02em; line-height: 1.4; font-weight: 550; }
-.star { width: 1.38em; height: 1.38em; transition: rotate .6s ease; }
-.role:hover .star { rotate: 90deg; }
+.role::before { content: ""; width: 1.8em; height: 3px; background: var(--accent); }
 .ts-title, .heading, .subheading, .project-title {
   font-family: var(--font-display); font-weight: 585; text-wrap: balance; line-height: 1.04; letter-spacing: -.055em;
 }
