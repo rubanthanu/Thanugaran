@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { author, homeDescription, pageMetadata, site } from "./seo";
+import { Reveals } from "./reveals";
 import "@fontsource/mrs-saint-delafield/latin-400.css";
 import "./globals.css";
 
@@ -16,9 +18,23 @@ const jost = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Thanaruban Thanugaran — Full-Stack Developer",
-  description: "Full-stack web developer based in Sri Lanka. Explore MedSync, TaskFlow, and my work with React, Next.js, PHP, and SQL.",
-  icons: { icon: "/favicon.svg" },
+  metadataBase: site,
+  authors: [{ name: author }],
+  creator: author,
+  ...pageMetadata({
+    title: `${author} — Full-Stack Developer`,
+    description: homeDescription,
+    path: "/",
+    image: "portfolio",
+    alt: `${author}, full-stack developer in Sri Lanka`,
+  }),
+  icons: {
+    icon: [
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.svg", sizes: "any", type: "image/svg+xml" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+  },
 };
 
 const loadTheme = `try {
@@ -27,10 +43,11 @@ const loadTheme = `try {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${instrument.variable} ${jost.variable}`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={`${instrument.variable} ${jost.variable}`} suppressHydrationWarning>
       <body>
         <script id="theme-init" dangerouslySetInnerHTML={{ __html: loadTheme }} />
         {children}
+        <Reveals />
       </body>
     </html>
   );

@@ -1,8 +1,8 @@
 import { siGithub } from "simple-icons";
 
-export function Monogram() {
+export function Monogram({ href = "#home" }: { href?: string }) {
   return (
-    <a className="brand" href="#home" aria-label="Thanaruban Thanugaran, home">
+    <a className="brand" href={href} aria-label="Thanaruban Thanugaran, home">
       <span className="sr-only">TT</span>
       <svg aria-hidden="true" viewBox="0 0 52 32" fill="currentColor" width="52" height="32">
         <path d="M5.5 1H27l-1.4 6.6h-7L13.8 31H6.3L11.1 7.6h-7zM29.3 1h21.5l-1.4 6.6h-7L37.6 31h-7.5l4.8-23.4h-7z" />

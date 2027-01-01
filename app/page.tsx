@@ -1,7 +1,7 @@
-import { ArrowDown, ArrowUp, ArrowUpRight, Download, Mail } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, Database, Download, Mail } from "lucide-react";
 import {
   siReact, siNextdotjs, siJavascript, siTailwindcss, siExpress, siNodedotjs, siPhp, siPython, siDjango,
-  siPostgresql, siMysql, siPrisma, siDocker, siGit, siGithubactions, siOpenjdk,
+  siPostgresql, siMysql, siPrisma, siDocker, siGit, siGithubactions, siOpenjdk, siHtml5, siCss, siBootstrap,
 } from "simple-icons";
 import { email, github, linkedin, projects, resume } from "./profile";
 import { GitHubIcon, LinkedInIcon, Monogram } from "./identity";
@@ -9,12 +9,14 @@ import { CopyEmail, TimeInSriLanka } from "./contact";
 import { Navigation } from "./navigation";
 import { Portrait } from "./portrait";
 import { ProjectFeature } from "./projects";
+import { author, homeDescription, site } from "./seo";
 
 const skills = [
-  { name: "Frontend", tools: [siReact, siNextdotjs, siTailwindcss, siJavascript] },
-  { name: "Backend", tools: [siPhp, siNodedotjs, siExpress, siPython, siDjango, siOpenjdk] },
-  { name: "Databases", tools: [siMysql, siPostgresql, siPrisma] },
-  { name: "Development tools", tools: [siGit, siGithubactions, siDocker] },
+  { name: "Languages", tools: [siJavascript, siPhp, siPython, siOpenjdk, { title: "SQL", slug: "sql" }] },
+  { name: "Frontend", tools: [siReact, siNextdotjs, siHtml5, siCss, siTailwindcss, siBootstrap] },
+  { name: "Backend", tools: [siNodedotjs, siExpress, siDjango] },
+  { name: "Databases & ORM", tools: [siMysql, siPostgresql, siPrisma] },
+  { name: "Tools & CI/CD", tools: [siGit, siGithubactions, siDocker] },
 ];
 
 function Intro() {
@@ -72,8 +74,9 @@ function About() {
         <section id="about" className="split-section" aria-labelledby="about-heading">
           <h2 className="heading" id="about-heading">About me<span className="accent">.</span></h2>
           <div className="bio">
-            <p>I study Computer Science and Technology at Uva Wellassa University in Sri Lanka.</p>
-            <p>My work spans React interfaces, REST APIs and database design. In MedSync, I worked with a team to give patients, doctors and receptionists different views of a clinic visit. In TaskFlow, I built the board and the API that checks who can edit each task.</p>
+            <p>I’m Thanugaran, a third-year student at Uva Wellassa University in Sri Lanka.</p>
+            <p>When my team built MedSync, we had to think about the same clinic visit from three perspectives. A student wants to know when it’s their turn, a receptionist needs to manage bookings, and a doctor needs to record the consultation.</p>
+            <p>I worked on the PHP APIs and database behind those views. For TaskFlow, I took on the interface too, building a Next.js board and list that share the same tasks.</p>
             <a className="text-link" href={resume} target="_blank" rel="noreferrer">Read my CV <ArrowUpRight size={18} /></a>
           </div>
         </section>
@@ -106,10 +109,12 @@ function Skills() {
             <ul className="flex flex-wrap gap-x-6 gap-y-4">
               {tools.map(tool => (
                 <li key={tool.slug} className="inline-flex items-center gap-2.5">
-                  <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-                    <path d={tool.path} />
-                  </svg>
-                  {tool === siOpenjdk ? "Java" : tool.title}
+                  {"path" in tool ? (
+                    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                      <path d={tool.path} />
+                    </svg>
+                  ) : <Database size={21} aria-hidden="true" />}
+                  {tool === siOpenjdk ? "Java" : tool === siPrisma ? "Prisma ORM" : tool.title}
                 </li>
               ))}
             </ul>
@@ -121,9 +126,16 @@ function Skills() {
 }
 
 function Contact() {
+  const availability = process.env.PORTFOLIO_AVAILABILITY?.trim();
   return (
     <div className="contact-area">
       <section id="contact" className="wrap contact-section" aria-labelledby="contact-heading">
+        {availability && (
+          <p className="mb-5 flex items-center gap-3">
+            <span className="size-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
+            {availability}
+          </p>
+        )}
         <h2 id="contact-heading" className="ts-title">Get in touch<span className="accent">.</span></h2>
         <div className="contact-actions flex flex-wrap items-center justify-between gap-8">
           <div className="inline-flex items-center gap-3 sm:gap-5">
@@ -153,8 +165,23 @@ function Contact() {
 }
 
 export default function Home() {
+  const profile = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: site.href,
+    mainEntity: {
+      "@type": "Person",
+      name: author,
+      url: site.href,
+      jobTitle: "Full-Stack Developer",
+      description: homeDescription,
+      image: new URL("/thanugaran.jpg", site).href,
+      sameAs: [github, linkedin],
+    },
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, "\\u003c") }} />
       <a className="skip" href="#projects">Skip to projects</a>
       <Navigation><Monogram /></Navigation>
       <main>
